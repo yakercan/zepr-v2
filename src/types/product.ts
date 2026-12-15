@@ -368,6 +368,12 @@ export interface ProductDetail {
    *  `lib/legal/disclaimers.ts` for the variant table. */
   legalDisclaimerHtml?: string;
 
+  /** Shopify `custom.gallery_start_first` boolean metafield. When
+   *  true the PDP gallery opens on the first media item (Shopify
+   *  admin order) instead of the default variant's image; picking
+   *  a variant afterwards still jumps the gallery as usual. */
+  galleryStartFirst?: boolean;
+
   /** Parsed `custom.offers` metafield — tile count plus any
    *  bundle-companion product ids that fill slots 1..N. See
    *  `lib/offers.ts#parseOffersMetafield` for the recognised

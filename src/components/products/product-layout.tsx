@@ -56,8 +56,12 @@ export function ProductLayout({ product, extraLeft }: ProductLayoutProps) {
   /* Initial sync: figure out which gallery item the default
    * variant's image points at (if any) and seed the gallery
    * there. Falls back to `undefined` when there's no match, in
-   * which case the gallery starts at its own default (index 0). */
+   * which case the gallery starts at its own default (index 0).
+   * `galleryStartFirst` (Shopify metafield) skips the seed so the
+   * page opens on the first media item; later variant picks still
+   * sync through `handleVariantChange`. */
   const initialSyncedIndex = useMemo(() => {
+    if (product.galleryStartFirst) return undefined;
     const variants = product.variants;
     const seed =
       product.options.length === 0
@@ -65,7 +69,12 @@ export function ProductLayout({ product, extraLeft }: ProductLayoutProps) {
         : findVariant(variants, defaultSelection(variants));
     const url = seed?.image?.url;
     return url ? urlToIndex.get(url) : undefined;
-  }, [product.options.length, product.variants, urlToIndex]);
+  }, [
+    product.galleryStartFirst,
+    product.options.length,
+    product.variants,
+    urlToIndex,
+  ]);
 
   const [syncedIndex, setSyncedIndex] = useState<number | undefined>(
     initialSyncedIndex,

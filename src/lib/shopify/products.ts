@@ -151,6 +151,9 @@ const PRODUCT_BY_HANDLE_QUERY = /* GraphQL */ `
       sizeCm: metafield(namespace: "custom", key: "size_cm") {
         value
       }
+      galleryStartFirst: metafield(namespace: "custom", key: "gallery_start_first") {
+        value
+      }
     }
   }
 `;
@@ -252,6 +255,10 @@ interface RawProduct {
    *  unit. Parsing lives in `lib/size-chart.ts`. */
   sizeInches: { value: string } | null;
   sizeCm: { value: string } | null;
+  /** `custom.gallery_start_first` boolean metafield — `"true"`
+   *  when the PDP gallery should open on the first media item
+   *  instead of the default variant's image. */
+  galleryStartFirst: { value: string } | null;
 }
 
 interface ProductByHandleResponse {
@@ -589,6 +596,7 @@ function normaliseProduct(raw: RawProduct): ProductDetail {
           }
         : undefined,
     offers: parseOffersMetafield(raw.offers?.value),
+    galleryStartFirst: raw.galleryStartFirst?.value === "true",
     /* Resolve to HTML at the fetcher boundary so the PDP route
      * just renders the result through `<RichText>`. The resolver
      * is server-only — the legalese constants live in
